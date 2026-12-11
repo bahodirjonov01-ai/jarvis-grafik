@@ -1,6 +1,6 @@
 // Jarvis Grafik service worker: ilova qobig'ini keshlash (internetsiz ham ochiladi).
 // Binance so'rovlari keshlanmaydi — har doim tarmoqdan.
-const VERSION = '1.0.0-202612110132'
+const VERSION = '1.0.0-202612110746'
 const CACHE = 'jg-' + VERSION
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-32.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png']
 
