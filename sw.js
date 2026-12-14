@@ -1,6 +1,6 @@
 // Jarvis Grafik service worker: ilova qobig'ini keshlash (internetsiz ham ochiladi).
 // Binance so'rovlari keshlanmaydi — har doim tarmoqdan.
-const VERSION = '1.0.0-202612140323'
+const VERSION = '1.0.0-202612140422'
 const CACHE = 'jg-' + VERSION
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-32.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png']
 
@@ -23,8 +23,9 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return
   if (req.mode === 'navigate') {
     // avval tarmoq (yangi versiya darhol keladi), internet bo'lmasa — kesh
+    // brauzer HTTP keshi (GitHub Pages: max-age=600) eski versiyani 10 daqiqagacha berardi — har doim serverdan tekshiriladi
     e.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }))
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone()
