@@ -1,6 +1,6 @@
 // Jarvis Grafik service worker: ilova qobig'ini keshlash (internetsiz ham ochiladi).
 // Binance so'rovlari keshlanmaydi — har doim tarmoqdan.
-const VERSION = '1.0.0-202612140422'
+const VERSION = '1.0.0-202612150854'
 const CACHE = 'jg-' + VERSION
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-32.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png']
 
@@ -13,6 +13,17 @@ self.addEventListener('activate', (e) => {
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith('jg-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+  )
+})
+
+// signal xabari bosilsa — ilova oynasi ochiladi (bor bo'lsa — oldinga)
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close()
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const c of list) if ('focus' in c) return c.focus()
+      return self.clients.openWindow ? self.clients.openWindow('./') : undefined
+    })
   )
 })
 
